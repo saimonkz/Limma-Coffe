@@ -3,163 +3,279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Limma Coffee — cafeteria artesanal e aconchegante em São Paulo. Cafés especiais, doces feitos à mão e um ambiente acolhedor.">
+    <meta name="theme-color" content="#fcf4e8">
     <title>Limma Coffee | A Melhor Cafeteria</title>
-    <link rel="icon" type="image/png" href="fotos/cafe.png">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <meta property="og:title" content="Limma Coffee | Cafeteria artesanal">
+    <meta property="og:description" content="Seu refúgio de café artesanal e aconchegante no coração da cidade.">
+    <meta property="og:image" content="fotos/capuccino.webp">
+
+    <link rel="icon" type="image/png" href="fotos/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="fotos/capuccino.webp">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // Esconde o hero até a animação começar (evita "piscar"). Se falhar, mostra em 3s.
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('anim');
+            setTimeout(function () { if (!window.__animReady) document.documentElement.classList.remove('anim'); }, 3000);
+        }
+    </script>
 </head>
 <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <header class="header">
-        <div class="logo-container">
-            <img src="fotos/logo.png" alt="Limma Coffee Logo" class="logo" id="main-logo">
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#home" class="logo-link" aria-label="Limma Coffee - início">
+                <img src="fotos/logo-brown.webp" alt="Limma Coffee" class="logo logo-dark" width="800" height="489">
+                <img src="fotos/logo.webp" alt="" class="logo logo-light" width="425" height="260" aria-hidden="true">
+            </a>
+            <nav class="navbar" id="navbar" aria-label="Principal">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Sobre nós</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#gallery">Galeria</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+                <a href="#visit" class="btn btn-dark btn-sm magnetic">Visite-nos</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">Sobre nós</a></li>
-                <li><a href="#services">Serviços</a></li>
-                <li><a href="#gallery">Galeria</a></li>
-                <li><a href="#contact">Contato</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <!-- Background typography watermark -->
-        <div class="hero-bg-text">
-            <span>COFFEE</span> <span>MOCHA</span> <span>CAPPUCCINO</span> <span>LATTE</span> <span>ESPRESSO</span> <span>AMERICANO</span> <span>MACCHIATO</span> <span>FRAPPUCCINO</span>
-            <span>COFFEE</span> <span>MOCHA</span> <span>CAPPUCCINO</span> <span>LATTE</span> <span>ESPRESSO</span> <span>AMERICANO</span> <span>MACCHIATO</span> <span>FRAPPUCCINO</span>
-            <span>COFFEE</span> <span>MOCHA</span> <span>CAPPUCCINO</span> <span>LATTE</span> <span>ESPRESSO</span> <span>AMERICANO</span> <span>MACCHIATO</span> <span>FRAPPUCCINO</span>
-            <span>COFFEE</span> <span>MOCHA</span> <span>CAPPUCCINO</span> <span>LATTE</span> <span>ESPRESSO</span> <span>AMERICANO</span> <span>MACCHIATO</span> <span>FRAPPUCCINO</span>
-            <span>COFFEE</span> <span>MOCHA</span> <span>CAPPUCCINO</span> <span>LATTE</span> <span>ESPRESSO</span> <span>AMERICANO</span> <span>MACCHIATO</span> <span>FRAPPUCCINO</span>
-        </div>
-        
-        <div class="hero-left-curve"></div>
-        <div class="hero-curve-accent"></div>
-        
-        <div class="hero-content">
-            <div class="hero-image-container">
-                <div class="dashed-circle"></div>
-                <!-- Top-down coffee cup placeholder -->
-                <img src="fotos/capuccino.jpeg" alt="Coffee Cup Top View" class="coffee-cup">
-                <div class="seeds seed-1"><i class="fas fa-seedling"></i></div>
-                <div class="seeds seed-2"><i class="fas fa-seedling"></i></div>
-                <div class="circle-pattern"></div>
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-bg-text" aria-hidden="true">
+                <div class="bg-row"><span>COFFEE • MOCHA • CAPPUCCINO • LATTE • ESPRESSO • AMERICANO • MACCHIATO • FRAPPUCCINO • </span><span>COFFEE • MOCHA • CAPPUCCINO • LATTE • ESPRESSO • AMERICANO • MACCHIATO • FRAPPUCCINO • </span></div>
+                <div class="bg-row reverse"><span>LATTE • ESPRESSO • COFFEE • MACCHIATO • MOCHA • FRAPPUCCINO • AMERICANO • CAPPUCCINO • </span><span>LATTE • ESPRESSO • COFFEE • MACCHIATO • MOCHA • FRAPPUCCINO • AMERICANO • CAPPUCCINO • </span></div>
+                <div class="bg-row"><span>AMERICANO • CAPPUCCINO • LATTE • COFFEE • ESPRESSO • MOCHA • MACCHIATO • FRAPPUCCINO • </span><span>AMERICANO • CAPPUCCINO • LATTE • COFFEE • ESPRESSO • MOCHA • MACCHIATO • FRAPPUCCINO • </span></div>
+                <div class="bg-row reverse"><span>MOCHA • FRAPPUCCINO • ESPRESSO • LATTE • AMERICANO • COFFEE • CAPPUCCINO • MACCHIATO • </span><span>MOCHA • FRAPPUCCINO • ESPRESSO • LATTE • AMERICANO • COFFEE • CAPPUCCINO • MACCHIATO • </span></div>
+                <div class="bg-row"><span>ESPRESSO • LATTE • MACCHIATO • CAPPUCCINO • COFFEE • MOCHA • AMERICANO • FRAPPUCCINO • </span><span>ESPRESSO • LATTE • MACCHIATO • CAPPUCCINO • COFFEE • MOCHA • AMERICANO • FRAPPUCCINO • </span></div>
             </div>
-            
-            <div class="hero-text">
-                <h1 class="cursive-title">Limma Coffee</h1>
-                <p class="description">Seu refúgio de café artesanal e aconchegante no coração da cidade.</p>
-                <div class="opening-hours">
-                    <p>Segunda a Sábado</p>
-                    <h2>8:00 as 22:00</h2>
+
+            <div class="hero-curve" aria-hidden="true"><div class="hero-curve-accent"></div></div>
+
+            <div class="hero-content">
+                <div class="hero-visual">
+                    <div class="cup-wrap">
+                        <svg class="ring-text" viewBox="0 0 300 300" aria-hidden="true">
+                            <defs><path id="ringPath" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/></defs>
+                            <text><textPath href="#ringPath" textLength="826" lengthAdjust="spacing">Café artesanal ✦ Doces feitos à mão ✦ Ambiente acolhedor ✦ </textPath></text>
+                        </svg>
+                        <div class="dashed-circle" aria-hidden="true"></div>
+                        <svg class="steam" viewBox="0 0 120 140" aria-hidden="true">
+                            <path d="M30 130 C 10 100, 50 85, 30 55 S 40 15, 30 0"/>
+                            <path d="M60 130 C 40 100, 80 85, 60 55 S 70 15, 60 0"/>
+                            <path d="M90 130 C 70 100, 110 85, 90 55 S 100 15, 90 0"/>
+                        </svg>
+                        <div class="cup">
+                            <img src="fotos/capuccino.webp" alt="Cappuccino com canela da Limma Coffee" width="752" height="945">
+                        </div>
+                        <span class="bean bean-1" aria-hidden="true"></span>
+                        <span class="bean bean-2" aria-hidden="true"></span>
+                        <span class="bean bean-3" aria-hidden="true"></span>
+                    </div>
                 </div>
-                <div class="social-contact">
-                    <p>@limmacoffee</p>
-                    <div class="social-icons">
-                        <a href="https://www.instagram.com/limmacoffee/" target="_blank"><i class="fab fa-instagram"></i></a>
+
+                <div class="hero-text">
+                    <span class="hero-kicker" data-hero>Cafeteria artesanal • São Paulo</span>
+                    <h1 class="hero-title" aria-label="Limma Coffee">
+                        <span class="line" aria-hidden="true"><span class="split">Limma</span></span>
+                        <span class="line" aria-hidden="true"><span class="split">Coffee</span></span>
+                    </h1>
+                    <p class="description" data-hero>Seu refúgio de café artesanal e aconchegante no coração da cidade.</p>
+                    <div class="hero-actions" data-hero>
+                        <a href="#visit" class="btn btn-dark magnetic">Como chegar</a>
+                        <a href="https://www.instagram.com/limmacoffee/" target="_blank" rel="noopener" class="btn btn-outline">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.7.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.7.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm0 8.5a3.3 3.3 0 1 1 0-6.7 3.3 3.3 0 0 1 0 6.7Zm5.3-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+                            @limmacoffee
+                        </a>
+                    </div>
+                    <div class="opening-hours" data-hero>
+                        <div>
+                            <p>Segunda a Sábado</p>
+                            <h2>8:00 às 22:00</h2>
+                        </div>
+                        <span class="open-status" id="open-status"></span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Sobre nós Section -->
-    <section id="about" class="about section-padding">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="fotos/logo2.png" alt="Interior da Cafeteria">
-                </div>
-                <div class="about-text">
-                    <h2 class="section-title cursive-title">Sobre nós</h2>
-                    <h3 class="subtitle">Bem-vindo à Limma Coffee</h3>
-                    <p>A Limma Coffee nasceu para reunir os melhores sabores em um só lugar. Aqui, cada detalhe é pensado para oferecer uma experiência aconchegante, com cafés cuidadosamente preparados, bebidas refrescantes e um ambiente acolhedor.</p>
-                    <p>Somos apaixonados por qualidade, bom atendimento e momentos simples que fazem a diferença. Seja para começar o dia, fazer uma pausa ou encontrar quem você gosta, a Limma Coffee é o lugar ideal.</p>
-                    <a href="#services" class="btn">Conheça Nossos Serviços</a>
-                </div>
+            <a href="#about" class="scroll-hint" aria-label="Rolar para baixo" data-hero>
+                <span>Role</span><span class="scroll-line"></span>
+            </a>
+        </section>
+
+        <!-- Faixa -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Espresso</span><i>✦</i><span>Cappuccino</span><i>✦</i><span>Latte</span><i>✦</i><span>Mocha</span><i>✦</i><span>Doces artesanais</span><i>✦</i>
+                <span>Espresso</span><i>✦</i><span>Cappuccino</span><i>✦</i><span>Latte</span><i>✦</i><span>Mocha</span><i>✦</i><span>Doces artesanais</span><i>✦</i>
             </div>
         </div>
-    </section>
 
-    <!-- Serviços Section -->
-    <section id="services" class="services section-padding">
-        <div class="container">
-            <div class="section-header text-center">
-                <h2 class="section-title cursive-title">Nossos Serviços</h2>
-                <p>Experimente o melhor do café artesanal em um ambiente acolhedor e sofisticado.</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-coffee"></i></div>
-                    <h3>Cafés</h3>
-                    <p>Grãos selecionados e torrados na medida certa para um sabor único e marcante.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-cookie-bite"></i></div>
-                    <h3>Doces</h3>
-                    <p>Deliciosas opções feitas à mão para acompanhar seu café com carinho e sabor.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-laptop-house"></i></div>
-                    <h3>Ambiente</h3>
-                    <p>Ambiente pensado para seu conforto, com decoração elegante e luz natural acolhedora.</p>
+        <!-- Sobre -->
+        <section id="about" class="about section-padding">
+            <div class="container">
+                <span class="eyebrow" data-reveal>Sobre nós</span>
+                <p class="statement" data-words>A Limma Coffee nasceu para reunir os melhores sabores em um só lugar, com cafés cuidadosamente preparados e um ambiente acolhedor.</p>
+
+                <div class="about-content">
+                    <div class="about-image" data-reveal>
+                        <div class="about-card">
+                            <img src="fotos/logo-brown.webp" alt="Logo Limma Coffee" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <h2 class="section-title cursive-title" data-reveal>Bem-vindo à Limma</h2>
+                        <p data-reveal>Aqui, cada detalhe é pensado para oferecer uma experiência aconchegante, com cafés cuidadosamente preparados, bebidas refrescantes e um ambiente acolhedor.</p>
+                        <p data-reveal>Somos apaixonados por qualidade, bom atendimento e momentos simples que fazem a diferença. Seja para começar o dia, fazer uma pausa ou encontrar quem você gosta, a Limma Coffee é o lugar ideal.</p>
+                        <a href="#services" class="btn btn-gold magnetic" data-reveal>Conheça nossos serviços</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Galeria Section -->
-    <section id="gallery" class="gallery section-padding">
-        <div class="container">
-            <div class="section-header text-center">
-                <h2 class="section-title cursive-title">Galeria</h2>
-                <p>Um pouco do nosso espaço e nossos produtos</p>
+        <!-- Serviços -->
+        <section id="services" class="services section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow" data-reveal>O que oferecemos</span>
+                    <h2 class="section-title cursive-title" data-reveal>Nossos Serviços</h2>
+                    <p data-reveal>Experimente o melhor do café artesanal em um ambiente acolhedor e sofisticado.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <span class="service-num">01</span>
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+                        </div>
+                        <h3>Cafés</h3>
+                        <p>Grãos selecionados e torrados na medida certa para um sabor único e marcante.</p>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-num">02</span>
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/></svg>
+                        </div>
+                        <h3>Doces</h3>
+                        <p>Deliciosas opções feitas à mão para acompanhar seu café com carinho e sabor.</p>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-num">03</span>
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+                        </div>
+                        <h3>Ambiente</h3>
+                        <p>Ambiente pensado para seu conforto, com decoração elegante e luz natural acolhedora.</p>
+                    </article>
+                </div>
             </div>
-            <div class="gallery-grid">
-                <a href="https://www.instagram.com/p/CvH044OrNfP/?img_index=1" target="_blank" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_232134394-qbPxtDOVQ5NBiz7I.png" alt="Café 1"></a>
-                <a href="https://www.instagram.com/p/Ci3kDgkJo-q/" target="_blank" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_232218875-wpqnNabbouvfv1Pq.png" alt="Café 2"></a>
-                <a href="https://www.instagram.com/p/DKu9Rr-RRL9/" target="_blank" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_232328966-mTEF1ySYs9JQ8nSF.png" alt="Café 3"></a>
-                <a href="https://www.instagram.com/p/ChLlD23Md_H/" target="_blank" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_225421957-cqaeYWCLmR5F25k3.png" alt="Café 4"></a>
-                <a href="https://www.instagram.com/p/CuR3wdsrTcP/?img_index=1" target="_blank" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_225537177-xx35mAAFGdzCp3Rs.png" alt="Café 5"></a>
-                <a href="https://www.instagram.com/p/C-apTKSxzJR/" target="_blank" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=707,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_225323161-kVeH119g6vIP6578.png" alt="Café 6"></a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer / Contato -->
-    <footer id="contact" class="footer section-padding">
+        <!-- Galeria (rolagem horizontal no desktop) -->
+        <section id="gallery" class="gallery">
+            <div class="gallery-pin">
+                <div class="container gallery-head">
+                    <div>
+                        <span class="eyebrow" data-reveal>Galeria</span>
+                        <h2 class="section-title cursive-title" data-reveal>Nosso espaço</h2>
+                        <p data-reveal>Um pouco do nosso espaço e dos nossos produtos. Clique para ver no Instagram.</p>
+                    </div>
+                    <div class="gallery-progress" aria-hidden="true"><span></span></div>
+                </div>
+                <div class="gallery-track">
+                    <a href="https://www.instagram.com/p/CvH044OrNfP/?img_index=1" target="_blank" rel="noopener" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_232134394-qbPxtDOVQ5NBiz7I.png" alt="Foto da Limma Coffee 1" loading="lazy"><span class="gallery-tag">Ver no Instagram ↗</span></a>
+                    <a href="https://www.instagram.com/p/Ci3kDgkJo-q/" target="_blank" rel="noopener" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_232218875-wpqnNabbouvfv1Pq.png" alt="Foto da Limma Coffee 2" loading="lazy"><span class="gallery-tag">Ver no Instagram ↗</span></a>
+                    <a href="https://www.instagram.com/p/DKu9Rr-RRL9/" target="_blank" rel="noopener" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_232328966-mTEF1ySYs9JQ8nSF.png" alt="Foto da Limma Coffee 3" loading="lazy"><span class="gallery-tag">Ver no Instagram ↗</span></a>
+                    <a href="https://www.instagram.com/p/ChLlD23Md_H/" target="_blank" rel="noopener" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_225421957-cqaeYWCLmR5F25k3.png" alt="Foto da Limma Coffee 4" loading="lazy"><span class="gallery-tag">Ver no Instagram ↗</span></a>
+                    <a href="https://www.instagram.com/p/CuR3wdsrTcP/?img_index=1" target="_blank" rel="noopener" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_225537177-xx35mAAFGdzCp3Rs.png" alt="Foto da Limma Coffee 5" loading="lazy"><span class="gallery-tag">Ver no Instagram ↗</span></a>
+                    <a href="https://www.instagram.com/p/C-apTKSxzJR/" target="_blank" rel="noopener" class="gallery-item"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=538,fit=crop/pfK87RvGd9C8POwQ/imagem_2026-01-22_225323161-kVeH119g6vIP6578.png" alt="Foto da Limma Coffee 6" loading="lazy"><span class="gallery-tag">Ver no Instagram ↗</span></a>
+                    <a href="https://www.instagram.com/limmacoffee/" target="_blank" rel="noopener" class="gallery-item gallery-more">
+                        <span class="more-small">Mais fotos no</span>
+                        <span class="more-big">Instagram ↗</span>
+                        <span class="more-small">@limmacoffee</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visite -->
+        <section id="visit" class="visit section-padding">
+            <div class="container visit-grid">
+                <div class="visit-text">
+                    <span class="eyebrow light" data-reveal>Venha nos visitar</span>
+                    <h2 class="visit-title">
+                        <span class="line"><span class="split-visit">Uma pausa</span></span>
+                        <span class="line"><span class="split-visit cursive-gold">te espera aqui</span></span>
+                    </h2>
+                    <ul class="visit-info">
+                        <li data-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                            <div><strong>Endereço</strong><span>Av. Hebe Camargo, 25 — São Paulo, SP, 05707-410</span></div>
+                        </li>
+                        <li data-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            <div><strong>Horário</strong><span>Segunda a Sábado, das 8:00 às 22:00</span></div>
+                        </li>
+                    </ul>
+                    <div class="visit-actions" data-reveal>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Hebe+Camargo,+25,+S%C3%A3o+Paulo,+SP,+05707-410" target="_blank" rel="noopener" class="btn btn-gold magnetic">Como chegar</a>
+                        <a href="https://www.instagram.com/limmacoffee/" target="_blank" rel="noopener" class="btn btn-outline-light">Instagram</a>
+                    </div>
+                </div>
+                <div class="visit-map" data-reveal>
+                    <iframe title="Mapa da Limma Coffee" src="https://www.google.com/maps?q=Av.+Hebe+Camargo,+25,+S%C3%A3o+Paulo,+SP,+05707-410&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="fotos/logo.png" alt="Limma Coffee Logo" class="logo">
+                    <img src="fotos/logo.webp" alt="Limma Coffee" class="logo-white" loading="lazy">
                     <p>A paixão pelo café em cada detalhe.</p>
                 </div>
-                <div class="footer-contact">
+                <div class="footer-col">
                     <h3>Contato</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Av. Hebe Camargo, 25, São Paulo, Brazil 05707-410</p>
+                    <p>Av. Hebe Camargo, 25<br>São Paulo, SP — 05707-410</p>
                 </div>
-                <div class="footer-social">
+                <div class="footer-col">
+                    <h3>Horário</h3>
+                    <p>Segunda a Sábado<br>8:00 às 22:00</p>
+                </div>
+                <div class="footer-col">
                     <h3>Siga-nos</h3>
-                    <div class="social-icons">
-                        <a href="https://www.instagram.com/limmacoffee/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    <a href="https://www.instagram.com/limmacoffee/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram da Limma Coffee">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.7.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.7.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm0 8.5a3.3 3.3 0 1 1 0-6.7 3.3 3.3 0 0 1 0 6.7Zm5.3-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+                        @limmacoffee
+                    </a>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Limma Coffee. Todos os direitos reservados.</p>
+                <a href="#home" class="back-top">Voltar ao topo ↑</a>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/vendor/SplitText.min.js" defer></script>
+    <script src="js/vendor/lenis.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
